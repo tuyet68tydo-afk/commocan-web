@@ -19,7 +19,7 @@ if (phieu) {
     const { tien, chuaGia } = tinhTien();
     if (tien) dong.push(`Tạm tính: ${vnd(tien)}${chuaGia.length ? ` (chưa gồm ${chuaGia.join(', ')})` : ''}, chưa gồm cước`);
     if (phieu.dataset.qua && !het() && (banh >= 1 || cha >= 2)) {
-      dong.push(banh >= 1 && cha >= 2 ? 'Quà: Ưu đãi 2 (1 mochi cốm + 2 bánh cốm + 1 xu xuê cốm)' : 'Quà: Ưu đãi 1 (1 bánh cốm + 1 xu xuê cốm)');
+      dong.push(banh >= 1 && cha >= 2 ? 'Quà: Ưu đãi 2 (1 viên mochi cốm + 2 bánh cốm + 1 xu xuê cốm)' : 'Quà: Ưu đãi 1 (1 bánh cốm + 1 xu xuê cốm)');
       if (banh > 1 || cha > 2) dong.push('Mua nhiều hơn: nhờ cô tư vấn thêm quà');
     }
     return dong;
