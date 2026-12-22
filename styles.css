@@ -183,3 +183,11 @@ button.btn { font: 700 1rem var(--sans); cursor: pointer; }
 .khung-qua .tom-tat { white-space: pre-line; margin: 0; }
 .khung-qua .btn[hidden] { display: none; }
 footer a.btn-vang { color: #1f2a1f; text-decoration: none; }
+
+/* Phiếu đặt hàng: lỗi nằm ngay trên nút, ô lỗi không bị thanh đáy che. */
+.thanh-gui { flex-wrap: wrap; }
+.thanh-gui #loi-gui { order: -1; flex-basis: 100%; margin: 0; color: var(--trang); font-weight: 700; }
+.thanh-gui #loi-gui:empty { display: none; }
+html:has(#phieu) { scroll-padding-bottom: 120px; }
+#luu-ngay:empty { display: none; }
+.dau .menu summary, .dau .goi-dau { white-space: nowrap; }
