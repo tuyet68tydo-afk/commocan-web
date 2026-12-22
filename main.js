@@ -1,4 +1,4 @@
-// Phiếu đặt mua: soạn tin ngay trên máy khách, không gửi đi đâu.
+// Phiếu đặt mua: khách bấm một lần, đơn gửi thẳng sang app Mộc An.
 const phieu = document.querySelector('#phieu');
 if (phieu) {
   // Quà tính theo ngày NHẬN hàng: nhận sau 22/01/2027 thì không có quà.
@@ -76,27 +76,53 @@ if (phieu) {
   phieu.addEventListener('input', (e) => { e.target.setCustomValidity?.(''); hien(); });
   phieu.addEventListener('change', hien);
   hien();
-  phieu.addEventListener('submit', (e) => {
+  // Gửi thẳng đơn sang app Mộc An (app ghi đơn và báo Telegram).
+  let maGui = '';
+  const nutGui = phieu.querySelector('[type="submit"]');
+  const loi = document.querySelector('#loi-gui');
+  phieu.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!mon.some((i) => so(i))) { document.querySelector('#tom-tat').textContent = 'Anh chị chọn ít nhất một món.'; return; }
-    const tin = ['Cô Tuyết ơi, em đặt:', ...tom(), `Tên: ${o.ten.value}`, `SĐT: ${o.sdt.value}`, `Địa chỉ: ${o.dc.value}`, `Ngày nhận: ${o.ngay.value.split('-').reverse().join('/')}`, o.note.value && `Ghi chú: ${o.note.value}`].filter(Boolean).join('\n');
-    document.querySelector('#tin').value = tin;
-    document.querySelector('#gui-sms').href = `sms:${phieu.dataset.phone}?body=${encodeURIComponent(tin)}`;
-    const kq = document.querySelector('#ket-qua');
-    kq.hidden = false;
-    phieu.hidden = true;
-    document.querySelector('#chep').textContent = 'Sao chép để dán vào Zalo';
-    kq.scrollIntoView();
-  });
-  document.querySelector('#sua').addEventListener('click', () => {
-    document.querySelector('#ket-qua').hidden = true;
-    phieu.hidden = false;
-    phieu.scrollIntoView();
-  });
-  document.querySelector('#chep').addEventListener('click', async (e) => {
-    const o2 = document.querySelector('#tin');
-    try { await navigator.clipboard.writeText(o2.value); } catch { o2.select(); document.execCommand('copy'); }
-    e.target.textContent = 'Đã sao chép. Mở Zalo và dán';
+    loi.textContent = '';
+    if (!mon.some((i) => so(i))) { loi.textContent = 'Anh chị chọn ít nhất một món.'; return; }
+    // Giữ nguyên mã khi bấm gửi lại, để app không ghi trùng đơn.
+    maGui ||= `web-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    nutGui.disabled = true;
+    nutGui.textContent = 'Đang gửi…';
+    let thongBao = '';
+    try {
+      const res = await fetch(phieu.dataset.api, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(30000),
+        body: JSON.stringify({
+          customerName: o.ten.value,
+          customerPhone: o.sdt.value,
+          deliveryMethod: 'delivery',
+          deliveryAddress: o.dc.value,
+          deliveryDate: o.ngay.value,
+          notes: o.note.value,
+          operationId: maGui,
+          items: mon.filter((i) => so(i)).map((i) => ({ product_id: i.dataset.ma, quantity: so(i) })),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        maGui = '';
+        document.querySelector('#ma-don').textContent = data.orderCode;
+        const kq = document.querySelector('#ket-qua');
+        kq.hidden = false;
+        phieu.hidden = true;
+        phieu.reset();
+        hien();
+        kq.scrollIntoView();
+        return;
+      }
+      thongBao = data.error || '';
+    } catch { /* mất mạng hoặc quá lâu */ } finally {
+      nutGui.disabled = false;
+      nutGui.textContent = 'Đặt hàng ›';
+    }
+    loi.textContent = `${thongBao || 'Chưa gửi được đơn.'} Anh chị thử lại hoặc gọi ${phieu.dataset.phoneHien}.`;
   });
 }
 
