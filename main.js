@@ -19,7 +19,7 @@ if (phieu) {
     const { tien, chuaGia } = tinhTien();
     if (tien) dong.push(`Tạm tính: ${vnd(tien)}${chuaGia.length ? ` (chưa gồm ${chuaGia.join(', ')})` : ''}, chưa gồm cước`);
     if (phieu.dataset.qua && !het() && (banh >= 1 || cha >= 2)) {
-      dong.push(banh >= 1 && cha >= 2 ? 'Quà: Ưu đãi 2 (1 viên mochi cốm + 2 bánh cốm + 1 xu xuê cốm)' : 'Quà: Ưu đãi 1 (1 bánh cốm + 1 xu xuê cốm)');
+      dong.push(banh >= 1 && cha >= 2 ? 'Quà: 1 viên mochi cốm + 2 bánh cốm + 1 xu xuê cốm' : 'Quà: 1 bánh cốm + 1 xu xuê cốm');
       if (banh > 1 || cha > 2) dong.push('Mua nhiều hơn: nhờ cô tư vấn thêm quà');
     }
     return dong;
@@ -27,7 +27,6 @@ if (phieu) {
   // Gợi ý thêm gì để được quà (không tự cộng quà).
   const goiY = () => {
     const banh = sl('banh-chung-com'), cha = sl('cha-com');
-    if (phieu.dataset.qua && nhanTre()) return 'Ngày nhận sau 22/01/2027 nên đơn không có quà Tết.';
     if (!phieu.dataset.qua || het()) return '';
     if (banh >= 1 && cha >= 2) return '';
     if (banh >= 1) return `Thêm ${cha === 1 ? '1 gói' : '1 kg (2 gói)'} chả cốm để lên hộp quà có mochi`;
@@ -121,10 +120,9 @@ if (phieu) {
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         maGui = '';
-        document.querySelector('#ma-don').textContent = data.orderCode;
         const kq = document.querySelector('#ket-qua');
-        kq.hidden = false;
-        phieu.hidden = true;
+        // Đặt xong chỉ còn đúng một thông báo: ẩn tiêu đề, quà, phiếu, ghi chú.
+        for (const el of kq.parentElement.children) el.hidden = el !== kq;
         phieu.reset();
         hien();
         kq.scrollIntoView();
@@ -139,6 +137,11 @@ if (phieu) {
     loi.textContent = `${thongBao || 'Chưa gửi được đơn.'} Anh chị thử lại hoặc gọi ${phieu.dataset.phoneHien}.`;
   });
 }
+
+// Đặt xong rồi bấm nút "Đặt hàng" trên đầu trang: mở lại phiếu trống.
+document.querySelector('.goi-dau')?.addEventListener('click', (e) => {
+  if (phieu?.hidden) { e.preventDefault(); location.assign('dat-mua.html'); }
+});
 
 // Menu điện thoại: bấm một mục hoặc bấm Esc thì đóng lại. Trang vẫn dùng được khi tắt JavaScript.
 const menu = document.querySelector('.menu');

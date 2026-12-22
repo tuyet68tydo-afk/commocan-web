@@ -32,9 +32,10 @@
 </header>
 <main id="noi-dung">
 <div class="phan"><div class="khung hep"><h1>Đặt hàng, nhận quà</h1>
-  <p><strong>Quà Tết đến hết ngày 22/01/2027:</strong></p><ul><li>Mua 01 bánh chưng <strong>HOẶC</strong> 01 kg chả cốm: 01 bánh cốm + 01 xu xuê cốm</li><li>Mua 01 bánh chưng <strong>VÀ</strong> 01 kg chả cốm: 01 viên mochi cốm + 02 bánh cốm + 01 xu xuê cốm</li></ul>
   
-  <form class="phieu" id="phieu" data-phone="0984473699" data-api="https://moc-an-tet-os.vercel.app/api/shop/request" data-phone-hien="0984 473 699" data-qua="1">
+  
+  <p><strong>Quà Tết cho đơn nhận hàng đến hết ngày 22/01/2027:</strong></p><ul><li>Mua 01 bánh chưng <strong>HOẶC</strong> 01 kg chả cốm: 01 bánh cốm + 01 xu xuê cốm</li><li>Mua 01 bánh chưng <strong>VÀ</strong> 01 kg chả cốm: 01 viên mochi cốm + 02 bánh cốm + 01 xu xuê cốm</li></ul>
+    <form class="phieu" id="phieu" data-phone="0984473699" data-api="https://moc-an-tet-os.vercel.app/api/shop/request" data-phone-hien="0984 473 699" data-qua="1">
     <h2>1. Chọn món</h2>
     <div class="mon">
       <img src="img/banh-chung-mot-400.webp" alt="Bánh chưng cốm nấu củi" width="72" height="72">
@@ -122,14 +123,14 @@
     <label>Họ tên<input name="ten" required minlength="2" maxlength="80" autocomplete="name"></label>
     <label>Số điện thoại<input name="sdt" required type="tel" autocomplete="tel" inputmode="tel" pattern="(0|\+84)([ .]*[0-9]){9}"></label>
     <label>Địa chỉ nhận<input name="dc" required minlength="6" maxlength="200" autocomplete="street-address"></label>
-    <label>Ngày muốn nhận<input name="ngay" type="date" required max="2027-02-04"></label>
+    <label>Ngày muốn nhận (muộn nhất 04/02/2027)<input name="ngay" type="date" required max="2027-02-04"></label>
     <p id="luu-ngay" class="tom-tat" aria-live="polite"></p>
     <label>Ghi chú<textarea name="note" rows="2" maxlength="300"></textarea></label>
-    <div class="thanh-gui"><span>Tiền hàng<strong id="tong">0đ</strong></span><button class="btn btn-vang" type="submit">Đặt hàng ›</button><p id="loi-gui" role="alert"></p></div>
+    <div class="thanh-gui"><span>Tiền hàng (chưa gồm cước)<strong id="tong">0đ</strong></span><button class="btn btn-vang" type="submit">Đặt hàng ›</button><p id="loi-gui" role="alert"></p></div>
   </form>
   <div id="ket-qua" hidden>
     <h2>Đơn hàng đã được đặt</h2>
-    <p>Mã đơn <strong id="ma-don"></strong>. Cô Tuyết đang tiếp nhận và sẽ gọi xác nhận đơn, quà, cước và ngày giao.</p>
+    <p>Cô Tuyết đang tiếp nhận và sẽ gọi anh chị để xác nhận đơn, cước và ngày giao.</p>
   </div>
   <noscript><p>Anh chị gọi 0984 473 699 để đặt hàng.</p></noscript>
   <p class="luu-y">Thông tin đặt hàng được gửi cho Mộc An để giao hàng. Cô Tuyết xác nhận đơn, quà, cước và ngày giao. Không đặt cọc, thanh toán khi nhận hàng.</p></div></div>
