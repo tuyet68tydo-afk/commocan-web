@@ -14,7 +14,7 @@ if (phieu) {
     chuaGia: mon.filter((i) => so(i) && !i.dataset.gia).map((i) => i.dataset.ten),
   });
   const tom = () => {
-    const banh = sl('banh-chung-com'), cha = sl('cha-com');
+    const banh = sl('banh-chung-com') + sl('banh-chung-com-1kg'), cha = sl('cha-com');
     const dong = mon.filter((i) => so(i)).map((i) => `${i.dataset.ten}: ${so(i)} ${i.dataset.dv}`);
     const { tien, chuaGia } = tinhTien();
     if (tien) dong.push(`Tạm tính: ${vnd(tien)}${chuaGia.length ? ` (chưa gồm ${chuaGia.join(', ')})` : ''}, chưa gồm cước`);
@@ -26,7 +26,7 @@ if (phieu) {
   };
   // Gợi ý thêm gì để được quà (không tự cộng quà).
   const goiY = () => {
-    const banh = sl('banh-chung-com'), cha = sl('cha-com');
+    const banh = sl('banh-chung-com') + sl('banh-chung-com-1kg'), cha = sl('cha-com');
     if (!phieu.dataset.qua || het()) return '';
     if (banh >= 1 && cha >= 2) return '';
     if (banh >= 1) return `Thêm ${cha === 1 ? '1 gói' : '1 kg (2 gói)'} chả cốm để lên hộp quà có mochi`;
@@ -45,7 +45,7 @@ if (phieu) {
     khung.textContent = [...(chon && qua.length ? ['🎁 ' + qua.join('. ')] : []), goiY()].filter(Boolean).join('\n');
     // Một chạm để lên hộp quà có mochi (không tự thêm khi khách chưa bấm).
     const nut = document.querySelector('#them-qua');
-    const banh = sl('banh-chung-com'), cha = sl('cha-com');
+    const banh = sl('banh-chung-com') + sl('banh-chung-com-1kg'), cha = sl('cha-com');
     let them = null;
     if (phieu.dataset.qua && !het() && (banh >= 1 || cha >= 1) && !(banh >= 1 && cha >= 2)) {
       them = cha < 2 ? ['cha-com', 2 - cha, `+ Thêm ${2 - cha} gói chả cốm`] : ['banh-chung-com', 1, '+ Thêm 1 bánh chưng cốm'];
